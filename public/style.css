@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fa;
+  color: #222;
+  margin: 0;
+  padding: 0 24px 40px;
+}
+
+nav {
+  background: #1e6fb5;
+  margin: 0 -24px 24px;
+  padding: 14px 24px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 18px;
+  font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+
+h1 { color: #1e6fb5; }
+
+table {
+  border-collapse: collapse;
+  background: white;
+  margin-top: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+th, td {
+  border: 1px solid #dde3ea !important;
+  padding: 10px 14px !important;
+  text-align: left;
+}
+th { background: #e8f1fa; }
+
+a { color: #1e6fb5; }
+
+button, input[type="submit"] {
+  background: #1e6fb5;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover { background: #17588f; }
+
+form button[type="submit"][onclick],
+td form button { background: #c0392b; }
+
+input[type="text"], input[type="email"], input[type="date"],
+input[type="time"], select {
+  padding: 7px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  margin-top: 4px;
+  min-width: 220px;
+}

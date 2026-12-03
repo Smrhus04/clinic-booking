@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<h1><%= department && department.id ? 'Edit' : 'New' %> department</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST"
+      action="<%= department && department.id ? '/departments/' + department.id + '/edit' : '/departments' %>">
+  <label>Name:
+    <input type="text" name="name" value="<%= department ? department.name : '' %>" required>
+  </label>
+  <button type="submit">Save</button>
+  <a href="/departments">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<h1><%= doctor && doctor.id ? 'Edit' : 'New' %> doctor</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST"
+      action="<%= doctor && doctor.id ? '/doctors/' + doctor.id + '/edit' : '/doctors' %>">
+  <p><label>Name:
+    <input type="text" name="name" value="<%= doctor ? doctor.name : '' %>" required>
+  </label></p>
+  <p><label>Specialty:
+    <input type="text" name="specialty" value="<%= doctor && doctor.specialty ? doctor.specialty : '' %>">
+  </label></p>
+  <p><label>Phone:
+    <input type="text" name="phone" value="<%= doctor && doctor.phone ? doctor.phone : '' %>">
+  </label></p>
+  <p><label>Department:
+    <select name="department_id">
+      <option value="">-- none --</option>
+      <% departments.forEach(dep => { %>
+        <option value="<%= dep.id %>"
+          <%= doctor && String(doctor.department_id) === String(dep.id) ? 'selected' : '' %>>
+          <%= dep.name %>
+        </option>
+      <% }) %>
+    </select>
+  </label></p>
+  <button type="submit">Save</button>
+  <a href="/doctors">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

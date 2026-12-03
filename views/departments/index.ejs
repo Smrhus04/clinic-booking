@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h1>Departments</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<a href="/departments/new">+ Add department</a>
+<table border="1" cellpadding="6">
+  <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+  <% departments.forEach(d => { %>
+    <tr>
+      <td><%= d.id %></td>
+      <td><%= d.name %></td>
+      <td>
+        <a href="/departments/<%= d.id %>/edit">Edit</a>
+        <form action="/departments/<%= d.id %>/delete" method="POST" style="display:inline"
+              onsubmit="return confirm('Delete this department?')">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

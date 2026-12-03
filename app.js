@@ -8,4 +8,5 @@ app.use(express.static('public'));
 
 app.get('/', (req, res) => res.render('home'));
 
+app.use('/departments', require('./routes/departments'));
 app.listen(3000, () => console.log('http://localhost:3000'));

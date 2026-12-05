@@ -30,6 +30,6 @@ The database file (clinic.db) is created automatically on the first run.
 - bookings (id, patient_id, appointment_id, status)
 
 ## Team
-- samar: Doctors and Departments
-- marie daniel: Patients and Appointments
--noon: Bookings, layout and documentation
+- ahmed hussein samar: Doctors and Departments
+- motayo marie daniel: Patients and Appointments
+-elmahi ahmed mohamed noon: Bookings, layout and documentation

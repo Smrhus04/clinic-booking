@@ -12,7 +12,7 @@ app.use('/departments', require('./routes/departments'));
 app.use('/doctors', require('./routes/doctors'));
 app.use('/patients', require('./routes/patients'));
 app.use('/appointments', require('./routes/appointments'));
-
+app.use('/bookings', require('./routes/bookings'));
 app.use((req, res) => {
   res.status(404).render('404');
 });

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<h1>Bookings</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<a href="/bookings/new">+ Add booking</a>
+<table>
+  <tr>
+    <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th>
+  </tr>
+  <% if (bookings.length === 0) { %>
+    <tr><td colspan="7">No bookings yet.</td></tr>
+  <% } %>
+  <% bookings.forEach(b => { %>
+    <tr>
+      <td><%= b.id %></td>
+      <td><%= b.patient_name %></td>
+      <td><%= b.doctor_name %></td>
+      <td><%= b.date %></td>
+      <td><%= b.start_time %> - <%= b.end_time %></td>
+      <td><%= b.status %></td>
+      <td>
+        <a href="/bookings/<%= b.id %>/edit">Edit</a>
+        <% if (b.status === 'booked') { %>
+          <form action="/bookings/<%= b.id %>/cancel" method="POST" style="display:inline"
+                onsubmit="return confirm('Cancel this booking?')">
+            <button type="submit">Cancel</button>
+          </form>
+        <% } %>
+        <form action="/bookings/<%= b.id %>/delete" method="POST" style="display:inline"
+              onsubmit="return confirm('Delete this booking?')">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

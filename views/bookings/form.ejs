@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<h1><%= booking && booking.id ? 'Edit' : 'New' %> booking</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST"
+      action="<%= booking && booking.id ? '/bookings/' + booking.id + '/edit' : '/bookings' %>">
+  <p><label>Patient:
+    <select name="patient_id" required>
+      <option value="">-- Select a patient --</option>
+      <% patients.forEach(p => { %>
+        <option value="<%= p.id %>"
+          <%= booking && String(booking.patient_id) === String(p.id) ? 'selected' : '' %>>
+          <%= p.name %>
+        </option>
+      <% }) %>
+    </select>
+  </label></p>
+  <p><label>Appointment:
+    <select name="appointment_id" required>
+      <option value="">-- Select an appointment --</option>
+      <% appointments.forEach(a => { %>
+        <option value="<%= a.id %>"
+          <%= booking && String(booking.appointment_id) === String(a.id) ? 'selected' : '' %>>
+          <%= a.doctor_name %> | <%= a.date %> | <%= a.start_time %> - <%= a.end_time %>
+        </option>
+      <% }) %>
+    </select>
+  </label></p>
+  <% if (booking && booking.id) { %>
+    <p><label>Status:
+      <select name="status">
+        <option value="booked" <%= booking.status === 'booked' ? 'selected' : '' %>>booked</option>
+        <option value="cancelled" <%= booking.status === 'cancelled' ? 'selected' : '' %>>cancelled</option>
+      </select>
+    </label></p>
+  <% } %>
+  <button type="submit">Save</button>
+  <a href="/bookings">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

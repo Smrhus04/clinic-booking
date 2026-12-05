@@ -1,7 +1,0 @@
-app.use('/patients', require('./routes/patients'));
-app.use('/appointments', require('./routes/appointments'));
-
-// 404 handler: must come after all other routes
-app.use((req, res) => {
-  res.status(404).render('404');
-});

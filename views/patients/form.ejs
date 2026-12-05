@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h1><%= patient && patient.id ? 'Edit' : 'New' %> patient</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST"
+      action="<%= patient && patient.id ? '/patients/' + patient.id + '/edit' : '/patients' %>">
+  <p><label>Name:
+    <input type="text" name="name" value="<%= patient && patient.name ? patient.name : '' %>" required>
+  </label></p>
+  <p><label>Phone:
+    <input type="text" name="phone" value="<%= patient && patient.phone ? patient.phone : '' %>">
+  </label></p>
+  <p><label>Birth date:
+    <input type="date" name="birth_date" value="<%= patient && patient.birth_date ? patient.birth_date : '' %>">
+  </label></p>
+  <p><label>Email:
+    <input type="email" name="email" value="<%= patient && patient.email ? patient.email : '' %>">
+  </label></p>
+  <button type="submit">Save</button>
+  <a href="/patients">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

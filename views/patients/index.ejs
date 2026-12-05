@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h1>Patients</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<a href="/patients/new">+ Add patient</a>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Phone</th><th>Birth date</th><th>Email</th><th>Actions</th></tr>
+  <% if (patients.length === 0) { %>
+    <tr><td colspan="6">No patients yet.</td></tr>
+  <% } %>
+  <% patients.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.name %></td>
+      <td><%= p.phone %></td>
+      <td><%= p.birth_date %></td>
+      <td><%= p.email %></td>
+      <td>
+        <a href="/patients/<%= p.id %>/edit">Edit</a>
+        <form action="/patients/<%= p.id %>/delete" method="POST" style="display:inline"
+              onsubmit="return confirm('Delete this patient?')">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

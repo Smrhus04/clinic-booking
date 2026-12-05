@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<h1><%= appointment && appointment.id ? 'Edit' : 'New' %> appointment</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST"
+      action="<%= appointment && appointment.id ? '/appointments/' + appointment.id + '/edit' : '/appointments' %>">
+  <p><label>Doctor:
+    <select name="doctor_id" required>
+      <option value="">-- Select a doctor --</option>
+      <% doctors.forEach(d => { %>
+        <option value="<%= d.id %>"
+          <%= appointment && String(appointment.doctor_id) === String(d.id) ? 'selected' : '' %>>
+          <%= d.name %>
+        </option>
+      <% }) %>
+    </select>
+  </label></p>
+  <p><label>Date:
+    <input type="date" name="date" value="<%= appointment && appointment.date ? appointment.date : '' %>" required>
+  </label></p>
+  <p><label>Start time:
+    <input type="time" name="start_time" value="<%= appointment && appointment.start_time ? appointment.start_time : '' %>" required>
+  </label></p>
+  <p><label>End time:
+    <input type="time" name="end_time" value="<%= appointment && appointment.end_time ? appointment.end_time : '' %>" required>
+  </label></p>
+  <button type="submit">Save</button>
+  <a href="/appointments">Cancel</a>
+</form>
+<%- include('../partials/footer') %>
